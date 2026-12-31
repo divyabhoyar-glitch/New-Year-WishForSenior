@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100609;
+    color: #fff0f2;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --pink: #f2a6b5;
+    --wine: #4b1427;
+    --cream: #ffe3e8;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+    color: #f3a3b5;
+    opacity: 0.5;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    display: none;
+    position: relative;
+    z-index: 1;
+    padding: 55px 22px 105px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: appear 0.8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+    color: var(--pink);
+    letter-spacing: 5px;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(42px, 9vw, 85px);
+    line-height: 1.15;
+}
+
+h2 {
+    font-size: clamp(32px, 7vw, 55px);
+    margin-bottom: 25px;
+}
+
+.script {
+    font-family: 'Great Vibes', cursive;
+    color: var(--pink);
+    font-size: clamp(38px, 8vw, 65px);
+    margin-top: 10px;
+}
+
+p {
+    max-width: 590px;
+    color: #d8c0c5;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.highlight {
+    color: var(--pink);
+}
+
+button {
+    background: linear-gradient(135deg, #742b43, #b65370);
+    border: 1px solid #d98ba0;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 35px;
+    transition: 0.3s;
+    box-shadow: 0 0 25px #a63d5c33;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #e17b9c66;
+}
+
+.heart {
+    color: #e889a1;
+    font-size: 35px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+.content {
+    width: 100%;
+    max-width: 650px;
+    background: linear-gradient(145deg, #35131f88, #17090eaa);
+    border: 1px solid #77344866;
+    border-radius: 22px;
+    padding: 35px 28px;
+    margin-top: 15px;
+    backdrop-filter: blur(12px);
+}
+
+.content p {
+    text-align: center;
+}
+
+.divider {
+    width: 65px;
+    height: 1px;
+    background: var(--pink);
+    margin: 25px auto;
+}
+
+.page-number {
+    position: static;
+    margin-top: 28px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a77b88;
+}
+
+.envelope {
+    width: 160px;
+    height: 110px;
+    background: #8c3651;
+    margin: 35px auto;
+    border-radius: 5px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: 0 0 35px #c34d7044;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 80px solid transparent;
+    border-right: 80px solid transparent;
+    border-top: 65px solid #d47791;
+    transform-origin: top;
+    transition: 0.7s;
+    z-index: 2;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "♥";
+    font-size: 28px;
+    position: absolute;
+    top: 38px;
+    left: 67px;
+    color: white;
+}
+
+.letter {
+    display: none;
+    width: 100%;
+    max-width: 560px;
+    padding: 30px;
+    border-radius: 15px;
+    background: #2a111a;
+    border: 1px solid #9d5268;
+    animation: appear 1s;
+}
+
+.letter.show {
+    display: block;
+}
+
+.wishes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    max-width: 580px;
+    margin-top: 25px;
+}
+
+.wish {
+    padding: 27px 12px;
+    border: 1px solid #713044;
+    background: #28101b;
+    border-radius: 15px;
+    color: #f5c4d0;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.wish:hover {
+    background: #502033;
+    transform: translateY(-5px);
+}
+
+.wish span {
+    display: block;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.final {
+    background: radial-gradient(ellipse at center, #421525, #100609 70%);
+}
+
+.final h1 {
+    color: #f3b2c0;
+    text-shadow: 0 0 30px #e47c9c66;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: #100609dd;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+}
+
+.navigation button {
+    margin: 0;
+    padding: 10px 20px;
+    font-size: 10px;
+}
+
+#progress {
+    color: #d99aab;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .page {
+        min-height: 100vh;
+        min-height: 100svh;
+        justify-content: flex-start;
+        padding: 38px 16px 115px;
+    }
+
+    .small {
+        font-size: 9px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        font-size: clamp(34px, 10vw, 52px);
+        overflow-wrap: break-word;
+    }
+
+    h2 {
+        font-size: clamp(28px, 8vw, 42px);
+        margin-bottom: 18px;
+    }
+
+    .script {
+        font-size: clamp(34px, 9vw, 48px);
+    }
+
+    p {
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .content {
+        width: 100%;
+        padding: 25px 18px;
+        margin-top: 12px;
+        border-radius: 18px;
+    }
+
+    .wishes {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .wish {
+        padding: 20px 12px;
+        font-size: 16px;
+    }
+
+    .letter {
+        padding: 23px 18px;
+    }
+
+    .envelope {
+        margin: 28px auto;
+    }
+
+    .page-number {
+        margin-top: 24px;
+        margin-bottom: 8px;
+    }
+
+    .navigation {
+        padding: 9px 12px max(9px, env(safe-area-inset-bottom));
+        gap: 10px;
+    }
+
+    .navigation button {
+        padding: 10px 15px;
+        min-width: 82px;
+        font-size: 9px;
+        margin: 0;
+    }
+
+    #progress {
+        font-size: 10px;
+        letter-spacing: 1px;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+    .page {
+        padding-left: 28px;
+        padding-right: 28px;
+    }
+
+    .content,
+    .letter,
+    .wishes {
+        max-width: min(650px, 90vw);
+    }
+}
+
+@media (max-height: 650px) and (min-width: 601px) {
+    .page {
+        justify-content: flex-start;
+        padding-top: 28px;
+        padding-bottom: 100px;
+    }
+
+    .page-number {
+        margin-top: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+<canvas id="fireworks"></canvas>
+
+<!-- PAGE 1 -->
+<section class="page active">
+    <div class="small">A little surprise • 2027</div>
+
+    <div class="heart">♡</div>
+
+    <h1>To the boy who<br>unknowingly became</h1>
+    <div class="script">my favourite plot twist.</div>
+
+    <p style="margin-top:25px">
+        Some stories begin unexpectedly...<br>
+        Maybe ours is one of them.
+    </p>
+
+    <button onclick="nextPage()">OPEN YOUR SURPRISE ♡</button>
+
+    <div class="page-number">01 — 06</div>
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page">
+    <div class="small">A little secret</div>
+
+    <h2>It started before<br>you knew it...</h2>
+
+    <div class="content">
+        <p>
+            Funny how life works, right?
+            <br><br>
+            I've known about you since my <span class="highlight">second year</span>.
+            Maybe you never knew, but you were someone
+            I secretly had a little crush on.
+            <br><br>
+            And then came that <span class="highlight">IIT Bombay trip...</span>
+            <br><br>
+            I never really planned to tell you, but somehow
+            my friend became the messenger of a little
+            secret I'd been keeping for so long.
+            <br><br>
+            And well... here we are. 🤍
+        </p>
+    </div>
+
+    <div class="page-number">02 — 06</div>
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page">
+    <div class="small">Unexpected beginnings</div>
+
+    <h2>And then came you.</h2>
+
+    <div class="heart">♡</div>
+
+    <div class="content">
+        <p>
+            From being just a crush to becoming someone
+            I get to talk to...
+            <br><br>
+            I honestly didn't expect things to turn out this way.
+            <br><br>
+            It's only been a few days, but there's something
+            about this little beginning that makes me smile.
+            <br><br>
+            I don't know what the future holds,
+            but I'm genuinely happy that I got to know you
+            a little more.
+        </p>
+    </div>
+
+    <div class="page-number">03 — 06</div>
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page">
+    <div class="small">A letter from my heart</div>
+
+    <h2>Something I wanted<br>to tell you...</h2>
+
+    <p>There's a little letter waiting for you.</p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()"></div>
+
+    <div class="letter" id="letter">
+        <div class="script" style="font-size:38px">Hey you...</div>
+
+        <div class="divider"></div>
+
+        <p>
+            I don't know what 2027 has planned for us,
+            and honestly, I don't want to rush anything.
+            <br><br>
+            Bas ek baat kehni thi, jo bhi feelings meri taraf
+            se hain, they're genuinely real.
+            <br><br>
+            Mujhe nahi pata tumhare dil mein mere liye
+            exactly kya hai, aur shayad abhi uska answer
+            jaana bhi zaroori nahi.
+            <br><br>
+            But I want you to know ki I really like you.
+            Whatever little connection we're building,
+            I want it to be real.
+            <br><br>
+            No pretending, no unnecessary expectations,
+            just two people getting to know each other.
+            <br><br>
+            <span class="highlight">And I'm glad it's you. ♡</span>
+        </p>
+    </div>
+
+    <div class="page-number">04 — 06</div>
+</section>
+
+
+<!-- PAGE 5 -->
+<section class="page">
+    <div class="small">Little wishes for us</div>
+
+    <h2>Dear 2027,</h2>
+
+    <p>
+        I don't have a long list of wishes...
+        Just a few little things.
+    </p>
+
+    <div class="wishes">
+
+        <div class="wish">
+            <span>♡</span>
+            More genuine conversations
+        </div>
+
+        <div class="wish">
+            <span>✧</span>
+            More silly laughs
+        </div>
+
+        <div class="wish">
+            <span>☾</span>
+            More beautiful memories
+        </div>
+
+        <div class="wish">
+            <span>∞</span>
+            More understanding & honesty
+        </div>
+
+    </div>
+
+    <div class="page-number">05 — 06</div>
+</section>
+
+
+<!-- PAGE 6 -->
+<section class="page final">
+    <div class="small">A new chapter begins</div>
+
+    <div class="heart">♡</div>
+
+    <h1>Happy New<br>Year 2027!</h1>
+
+    <div class="script">My favourite plot twist.</div>
+
+    <div class="content">
+        <p>
+            I don't know whether this is the beginning
+            of something beautiful or just a beautiful
+            little chapter.
+            <br><br>
+            But I'm glad our paths crossed.
+            <br><br>
+            Here's to new beginnings, unexpected feelings
+            and hopefully a lot of beautiful moments together.
+            <br><br>
+            <span class="highlight">
+                Maybe 2027 has a little magic waiting for us. 🤍
+            </span>
+            <br><br>
+            With a little extra affection,<br>
+            Someone who has liked you longer than you know.
+        </p>
+    </div>
+
+    <div class="script" style="font-size:35px;margin-top:25px">
+        Just for you. ♡
+    </div>
+
+    <div class="page-number">06 — 06</div>
+</section>
+
+
+<!-- NAVIGATION -->
+<div class="navigation">
+    <button onclick="previousPage()" id="backBtn" aria-label="Go to previous page">← BACK</button>
+    <span id="progress">01 / 06</span>
+    <button onclick="nextPage()" id="nextBtn" aria-label="Go to next page">NEXT →</button>
+</div>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+let currentPage = 0;
+const pages = document.querySelectorAll('.page');
+
+function showPage(index) {
+
+    pages[currentPage].classList.remove('active');
+
+    currentPage = index;
+
+    pages[currentPage].classList.add('active');
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    document.getElementById('progress').innerText =
+        `0${currentPage + 1} / 06`;
+
+    document.getElementById('backBtn').style.visibility =
+        currentPage === 0 ? 'hidden' : 'visible';
+    document.getElementById('backBtn').setAttribute('aria-hidden', currentPage === 0 ? 'true' : 'false');
+
+    document.getElementById('nextBtn').style.visibility =
+        currentPage === 5 ? 'hidden' : 'visible';
+
+    if (currentPage === 5) {
+        startFireworks();
+    }
+}
+
+function nextPage() {
+    if (currentPage < 5) {
+        showPage(currentPage + 1);
+    }
+}
+
+function previousPage() {
+    if (currentPage > 0) {
+        showPage(currentPage - 1);
+    }
+}
+
+document.getElementById('backBtn').style.visibility = 'hidden';
+document.getElementById('backBtn').setAttribute('aria-hidden', 'true');
+
+
+// FLOATING PARTICLES
+
+const particleContainer = document.getElementById('particles');
+
+function createParticle() {
+
+    const particle = document.createElement('span');
+
+    particle.className = 'particle';
+
+    particle.innerHTML = Math.random() > 0.5 ? '♡' : '✧';
+
+    particle.style.left = Math.random() * 100 + 'vw';
+
+    particle.style.fontSize = (10 + Math.random() * 15) + 'px';
+
+    particle.style.animationDuration = (7 + Math.random() * 10) + 's';
+
+    particleContainer.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 17000);
+}
+
+setInterval(createParticle, 500);
+
+
+// LOVE LETTER ENVELOPE
+
+function openLetter() {
+
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+
+    envelope.classList.add('open');
+
+    setTimeout(() => {
+        letter.classList.add('show');
+    }, 650);
+
+}
+
+
+// FIREWORKS
+
+const canvas = document.getElementById('fireworks');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+
+window.addEventListener('resize', resizeCanvas);
+
+let particles = [];
+let fireworksActive = false;
+
+function createFirework() {
+
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.65;
+
+    for (let i = 0; i < 45; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 70,
+            size: Math.random() * 3 + 1,
+            color: ['#ff9db5', '#ffd1dc', '#d9a7ff', '#fff0c7']
+                [Math.floor(Math.random() * 4)]
+        });
+    }
+}
+
+function animateFireworks() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += 0.025;
+        p.life--;
+
+        ctx.globalAlpha = p.life / 70;
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fill();
+
+    });
+
+    particles = particles.filter(p => p.life > 0);
+
+    ctx.globalAlpha = 1;
+
+    if (fireworksActive) {
+        requestAnimationFrame(animateFireworks);
+    }
+}
+
+function startFireworks() {
+
+    if (fireworksActive) return;
+
+    fireworksActive = true;
+
+    animateFireworks();
+
+    let count = 0;
+
+    const interval = setInterval(() => {
+
+        createFirework();
+
+        count++;
+
+        if (count >= 15) {
+            clearInterval(interval);
+        }
+
+    }, 700);
+
+}
+
+</script>
+
+</body>
+</html>
